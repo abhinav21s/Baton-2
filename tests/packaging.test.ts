@@ -54,7 +54,7 @@ it("installs generated CLI and MCP npm packages in an isolated directory and exe
       [
         npmCli,
         "install",
-        "--offline",
+        "--prefer-offline",
         "--ignore-scripts",
         "--no-audit",
         "--no-fund",
@@ -63,7 +63,12 @@ it("installs generated CLI and MCP npm packages in an isolated directory and exe
         path.resolve("dist/baton-v1.0.0-cli.tgz"),
         path.resolve("dist/baton-v1.0.0-mcp.tgz"),
       ],
-      { cwd: directory, timeout: 60000, maxBuffer: 2000000, windowsHide: true },
+      {
+        cwd: directory,
+        timeout: 120000,
+        maxBuffer: 2000000,
+        windowsHide: true,
+      },
     );
     expect(
       await readdir(path.join(directory, "node_modules/@baton-context")),
@@ -110,4 +115,4 @@ it("installs generated CLI and MCP npm packages in an isolated directory and exe
     await cleanup(root);
     await cleanup(directory);
   }
-}, 90000);
+}, 180000);

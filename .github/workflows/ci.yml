@@ -4,6 +4,8 @@ permissions:
   contents: read
 jobs:
   verify:
+    env:
+      npm_config_cache: ${{ github.workspace }}/.tmp/npm-cache
     strategy:
       fail-fast: false
       matrix:

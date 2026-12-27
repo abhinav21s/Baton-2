@@ -6,6 +6,8 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-latest
+    env:
+      npm_config_cache: ${{ github.workspace }}/.tmp/npm-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
