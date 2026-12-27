@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "path": "package.json",
+      "purpose": "Dependency manifest",
+      "confidence": "high"
+    },
+    {
+      "path": "src/auth.ts",
+      "purpose": "Authentication-related module",
+      "confidence": "low"
+    },
+    {
+      "path": "src/main.ts",
+      "purpose": "Candidate entry point",
+      "confidence": "medium"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "src/main.ts",
+      "to": "src/auth.ts",
+      "kind": "observed",
+      "evidence": "Static import ./auth.js; runtime resolution unverified"
+    }
+  ],
+  "mermaid": "flowchart TD\n  n0[\"src/main.ts\"]\n  n1[\"src/auth.ts\"]\n  n2[\"package.json\"]\n  n0 --> n1\n",
+  "diagramOmittedNodes": 0,
+  "limitations": "Static file relationships only; diagrams show at most 100 nodes. Dotted edges are inferred."
+}

@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-26T16:09:33.224Z",
+  "environment": {
+    "node": "v22.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26200",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "totalMemoryBytes": 8212975616
+  },
+  "method": "One full analysis and one changed-file refresh per size, all in one Node.js process with no cold-start isolation or repeated trials; filesystem caches, JS warm-up and concurrent system load are uncontrolled. Discovery time includes reading, parsing and Git detection. Snapshot timing measures serialization only; input fingerprints require rereading files. Heap is process heap, not isolated peak memory. No universal speedup claim.",
+  "results": [
+    {
+      "syntheticSourceFiles": 50,
+      "structure": "flat",
+      "assessedFiles": 51,
+      "discoveryAndAnalysisMs": 115.68240000000003,
+      "contextGenerationMs": 11.060999999999922,
+      "snapshotSerializationMs": 0.16299999999989723,
+      "incrementalRefreshMs": 58.48199999999997,
+      "changedStateFullAnalysisMs": 55.11090000000013,
+      "reused": 50,
+      "parsed": 1,
+      "contextCharacters": 14267,
+      "snapshotBytes": 37889,
+      "heapUsedBytesAfterAnalysis": 40509976,
+      "parity": true
+    },
+    {
+      "syntheticSourceFiles": 250,
+      "structure": "layered-source",
+      "assessedFiles": 251,
+      "discoveryAndAnalysisMs": 411.05089999999996,
+      "contextGenerationMs": 61.17270000000008,
+      "snapshotSerializationMs": 0.6125999999999294,
+      "incrementalRefreshMs": 276.4229,
+      "changedStateFullAnalysisMs": 299.2586000000001,
+      "reused": 250,
+      "parsed": 1,
+      "contextCharacters": 16601,
+      "snapshotBytes": 205026,
+      "heapUsedBytesAfterAnalysis": 37814856,
+      "parity": true
+    },
+    {
+      "syntheticSourceFiles": 1000,
+      "structure": "ten-workspace-monorepo",
+      "assessedFiles": 1011,
+      "discoveryAndAnalysisMs": 1223.6854999999996,
+      "contextGenerationMs": 264.5646000000006,
+      "snapshotSerializationMs": 3.266899999999623,
+      "incrementalRefreshMs": 3811.794900000001,
+      "changedStateFullAnalysisMs": 2660.7059999999983,
+      "reused": 1010,
+      "parsed": 1,
+      "contextCharacters": 16780,
+      "snapshotBytes": 892289,
+      "heapUsedBytesAfterAnalysis": 52607056,
+      "parity": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "components": [
+    {
+      "path": "app.py",
+      "purpose": "Candidate entry point",
+      "confidence": "medium"
+    },
+    {
+      "path": "auth.py",
+      "purpose": "Authentication-related module",
+      "confidence": "low"
+    },
+    {
+      "path": "pyproject.toml",
+      "purpose": "Dependency manifest",
+      "confidence": "high"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "app.py",
+      "to": "auth.py",
+      "kind": "inferred",
+      "evidence": "Python module-path candidate auth"
+    }
+  ],
+  "mermaid": "flowchart TD\n  n0[\"app.py\"]\n  n1[\"auth.py\"]\n  n2[\"pyproject.toml\"]\n  n0 -.-> n1\n",
+  "diagramOmittedNodes": 0,
+  "limitations": "Static file relationships only; diagrams show at most 100 nodes. Dotted edges are inferred."
+}

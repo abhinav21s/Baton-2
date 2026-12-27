@@ -1,0 +1,17 @@
+{
+  "platform": "MCP Marketplace (mcp-marketplace.io)",
+  "status": "submission-draft",
+  "sharedMetadata": "listing.json",
+  "name": "Baton",
+  "artifact": "baton-v1.0.0-mcp.tgz",
+  "transport": "stdio",
+  "launch": "baton-mcp --root <approved-project>",
+  "requirementsSource": "https://mcp-marketplace.io/docs",
+  "launchGuide": "../LAUNCHGUIDE.md",
+  "repositoryUrl": null,
+  "category": "Developer Tools",
+  "pricing": "free",
+  "checkedAt": "2026-12-26",
+  "unresolved": "Owner/repository URL and actual marketplace form import/review are not verified. The marketplace template-download endpoint was inaccessible to the browser tool.",
+  "nativeImportSchema": false
+}

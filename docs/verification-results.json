@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "recordedAt": "2026-12-26T16:14:29.253Z",
+  "source": "Observed successful local command execution; final npm run test:coverage",
+  "tests": {
+    "passed": 39,
+    "failed": 0,
+    "files": 6,
+    "byFile": {
+      "core": 22,
+      "git": 7,
+      "integration": 4,
+      "packaging": 2,
+      "mcp": 2,
+      "agent": 2
+    },
+    "durationSeconds": 89.96
+  },
+  "coverage": {
+    "lines": {
+      "total": 845,
+      "covered": 630,
+      "skipped": 0,
+      "pct": 74.55
+    },
+    "statements": {
+      "total": 921,
+      "covered": 689,
+      "skipped": 0,
+      "pct": 74.8
+    },
+    "functions": {
+      "total": 163,
+      "covered": 138,
+      "skipped": 0,
+      "pct": 84.66
+    },
+    "branches": {
+      "total": 733,
+      "covered": 516,
+      "skipped": 0,
+      "pct": 70.39
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "coverageLimitation": "Compiled CLI/MCP subprocesses are functionally tested but not instrumented by source coverage.",
+  "benchmarkCases": [
+    {
+      "sourceFiles": 50,
+      "structure": "flat",
+      "parity": true
+    },
+    {
+      "sourceFiles": 250,
+      "structure": "layered-source",
+      "parity": true
+    },
+    {
+      "sourceFiles": 1000,
+      "structure": "ten-workspace-monorepo",
+      "parity": true
+    }
+  ],
+  "publication": "none",
+  "platformsActuallyTested": [
+    "win32-x64"
+  ]
+}

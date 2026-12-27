@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.0.0",
+  "rulesVersion": "baton-1-ts5.9.3-python-static-1-smol-toml1.9.1-yaml2.9.1-ignore7.0.18-zod3.25.76",
+  "generatedAt": "2026-12-26T16:04:01.968Z",
+  "project": {
+    "name": "python-app",
+    "purpose": "Synthetic Python project used to demonstrate static context discovery. No repository commands are executed by Baton.",
+    "source": "README.md:3"
+  },
+  "scope": {
+    "profile": "balanced",
+    "maxDepth": 12,
+    "maxFiles": 3000,
+    "maxFileBytes": 200000,
+    "maxTotalBytes": 20000000,
+    "timeoutMs": 15000,
+    "task": "understand authentication",
+    "include": [],
+    "exclude": []
+  },
+  "files": [
+    {
+      "path": "app.py",
+      "bytes": 86,
+      "fingerprint": "4c7cdf4df08caaacb9e750b958765e7db26cad3500889dfb3ca4b699109c037a",
+      "purpose": "Candidate entry point",
+      "confidence": "medium",
+      "imports": [
+        "auth"
+      ],
+      "identifiers": [
+        "main"
+      ],
+      "findings": []
+    },
+    {
+      "path": "auth.py",
+      "bytes": 118,
+      "fingerprint": "c746666d9650a054dbcbd17ae79dfd3fa2c0ebbe97a40a61221724771ddaeccc",
+      "purpose": "Authentication-related module",
+      "confidence": "low",
+      "imports": [],
+      "identifiers": [
+        "authenticate"
+      ],
+      "findings": [
+        {
+          "text": "# TODO: replace synthetic behavior with reviewed application logic.",
+          "source": "auth.py:2",
+          "kind": "documented",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 130,
+      "fingerprint": "29a2bff14dbc099bf6be651879942e387248fdd2dca1a8925e7fc96d95c37526",
+      "purpose": "Dependency manifest",
+      "confidence": "high",
+      "imports": [],
+      "identifiers": [],
+      "findings": []
+    },
+    {
+      "path": "README.md",
+      "bytes": 146,
+      "fingerprint": "d9cdbc192601fd323e43c7d3f28eaaa845754ebff9d8895165865f0c84927e42",
+      "purpose": "Project documentation",
+      "confidence": "high",
+      "imports": [],
+      "identifiers": [],
+      "findings": []
+    }
+  ],
+  "technologies": [
+    {
+      "name": "FastAPI",
+      "support": "partial",
+      "source": "pyproject.toml"
+    },
+    {
+      "name": "Python",
+      "support": "partial",
+      "source": "app.py"
+    },
+    {
+      "name": "Python",
+      "support": "partial",
+      "source": "auth.py"
+    },
+    {
+      "name": "Python",
+      "support": "partial",
+      "source": "pyproject.toml"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "fastapi",
+      "declared": ">=0.100",
+      "type": "runtime",
+      "source": "pyproject.toml"
+    }
+  ],
+  "commands": [
+    {
+      "text": "Python entry point serve: app:main",
+      "source": "pyproject.toml",
+      "kind": "observed",
+      "confidence": "high"
+    }
+  ],
+  "conventions": [],
+  "tasks": [
+    {
+      "text": "# TODO: replace synthetic behavior with reviewed application logic.",
+      "source": "auth.py:2",
+      "kind": "documented",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app.py",
+      "to": "auth.py",
+      "kind": "inferred",
+      "evidence": "Python module-path candidate auth"
+    }
+  ],
+  "git": {
+    "available": false,
+    "branch": null,
+    "commit": null,
+    "tags": [],
+    "commits": [],
+    "changes": [],
+    "warnings": []
+  },
+  "warnings": [
+    "Static analysis does not establish runtime behavior, deployment topology, successful tests, dependency freshness or vulnerability status",
+    "Python uses static import/definition scanning and structured TOML; multiline/dynamic imports and string/comment ambiguities require review"
+  ],
+  "metrics": {
+    "durationMs": 15.213600000000042,
+    "bytesRead": 480,
+    "filesParsed": 4,
+    "filesReused": 0,
+    "heapBytes": 38258712
+  }
+}

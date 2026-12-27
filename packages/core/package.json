@@ -1,0 +1,30 @@
+{
+  "name": "@baton-context/core",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local read-only repository analysis and portable context engine",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "ignore": "^7.0.5",
+    "smol-toml": "^1.4.2",
+    "typescript": "~5.9.3",
+    "yaml": "^2.8.2",
+    "zod": "^3.25.76"
+  }
+}

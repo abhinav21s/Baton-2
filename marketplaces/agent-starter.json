@@ -1,0 +1,16 @@
+{
+  "format": "baton-local-starter-kit",
+  "formatVersion": 1,
+  "name": "Baton project handoff",
+  "version": "1.0.0",
+  "runtime": "Node.js >=22",
+  "mode": "deterministic-local",
+  "installation": "npm install -g ./packages/baton-v1.0.0-cli.tgz",
+  "command": "baton workflow --root <approved-project> --notes <approved-session-notes.json>",
+  "libraryPackage": "packages/baton-v1.0.0-agent.tgz",
+  "inputs": ["approved local root", "optional task", "optional explicitly supplied session notes"],
+  "outputs": ["handoff Markdown/JSON", "workflow trace", "limitations and source references"],
+  "externalModelRequired": false,
+  "hosted": false,
+  "platformImportCompatibility": "Not established; this is Baton-owned metadata, not an AI Agent Store import schema"
+}

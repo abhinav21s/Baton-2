@@ -1,0 +1,1 @@
+{"name":"baton-example-app","version":"0.1.0","private":true,"description":"Controlled repository illustrating static authentication-module context.","type":"module","scripts":{"dev":"node src/main.js","test":"vitest run"},"dependencies":{"express":"^5.0.0"},"devDependencies":{"typescript":"^5.9.0","vitest":"^4.0.0"}}

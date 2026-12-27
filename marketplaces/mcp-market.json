@@ -1,0 +1,18 @@
+{
+  "platform": "MCP Market",
+  "status": "submission-draft",
+  "sharedMetadata": "listing.json",
+  "name": "Baton",
+  "category": "Developer Tools",
+  "artifacts": ["baton-v1.0.0-mcp.tgz", "baton-v1.0.0-skill.zip"],
+  "transport": "stdio",
+  "launch": "baton-mcp --root <approved-project>",
+  "tools": 16,
+  "repositoryUrl": null,
+  "requirementsSource": "https://mcpmarket.com/submit",
+  "contactEmail": null,
+  "optionalProductUrl": null,
+  "listingFlow": "GitHub repository URL submission; page presented a paid listing pathway. No purchase or submission authorized.",
+  "checkedAt": "2026-12-26",
+  "nativeImportSchema": false
+}

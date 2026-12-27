@@ -1,0 +1,49 @@
+{
+  "name": "baton-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint packages tests scripts && prettier --check packages tests scripts package.json tsconfig.json",
+    "format": "prettier --write packages tests scripts package.json tsconfig.json",
+    "test": "vitest run tests/core.test.ts tests/git.test.ts",
+    "test:integration": "vitest run tests/integration.test.ts tests/packaging.test.ts",
+    "test:mcp": "vitest run tests/mcp.test.ts",
+    "test:agent": "vitest run tests/agent.test.ts",
+    "test:coverage": "vitest run --coverage",
+    "benchmark": "node scripts/benchmark.mjs",
+    "package:skill": "node scripts/package.mjs skill",
+    "package:cli": "node scripts/package.mjs cli",
+    "package:mcp": "node scripts/package.mjs mcp",
+    "package:agent": "node scripts/package.mjs agent",
+    "package:all": "node scripts/package.mjs all",
+    "examples": "node scripts/examples.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "ignore": "^7.0.5",
+    "smol-toml": "^1.4.2",
+    "typescript": "~5.9.3",
+    "yaml": "^2.8.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.19.0",
+    "@vitest/coverage-v8": "4.0.18",
+    "esbuild": "^0.25.12",
+    "eslint": "^10.0.0",
+    "fflate": "^0.8.2",
+    "prettier": "^3.7.4",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "4.0.18"
+  }
+}

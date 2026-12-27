@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "context",
+  "project": "python-app",
+  "generatedAt": "2026-12-26T16:04:01.968Z",
+  "engineVersion": "1.0.0",
+  "sections": [
+    {
+      "title": "Project overview",
+      "items": [
+        "Synthetic Python project used to demonstrate static context discovery. No repository commands are executed by Baton. — README.md:3 [documented when available]",
+        "Scope: relative paths only; depth 12, max 3000 files. 4 analyzed.",
+        "Requested task: understand authentication [reported by developer; preparation only]",
+        "Generated 2026-12-26T16:04:01.968Z; Baton 1.0.0"
+      ]
+    },
+    {
+      "title": "Observable architecture",
+      "items": [
+        "app.py → auth.py [inferred]; Python module-path candidate auth"
+      ]
+    },
+    {
+      "title": "Important files and entry points",
+      "items": [
+        "auth.py: Authentication-related module [low confidence]; relevance 12: path matches auth; identifier matches auth",
+        "app.py: Candidate entry point [medium confidence]; relevance 3: import matches auth"
+      ]
+    },
+    {
+      "title": "Conventions",
+      "items": [
+        "No explicit convention evidence identified."
+      ]
+    },
+    {
+      "title": "Observed Git state and changes",
+      "items": [
+        "Git available: false; branch: detached or unknown; commit: unknown"
+      ]
+    },
+    {
+      "title": "Technology and dependencies",
+      "items": [
+        "FastAPI [partial] — pyproject.toml",
+        "Python [partial] — app.py",
+        "fastapi: declared &gt;=0.100; resolved unknown [runtime] — pyproject.toml"
+      ]
+    },
+    {
+      "title": "Setup, configuration and development commands",
+      "items": [
+        "Python entry point serve: app:main — pyproject.toml [observed]"
+      ]
+    },
+    {
+      "title": "Documented pending tasks",
+      "items": [
+        "# TODO: replace synthetic behavior with reviewed application logic. — auth.py:2 [documented]"
+      ]
+    },
+    {
+      "title": "Testing and verification",
+      "items": [
+        "Test results: unknown. Baton did not execute repository scripts or tests."
+      ]
+    },
+    {
+      "title": "Limitations and next verification",
+      "items": [
+        "Static analysis does not establish runtime behavior, deployment topology, successful tests, dependency freshness or vulnerability status",
+        "Python uses static import/definition scanning and structured TOML; multiline/dynamic imports and string/comment ambiguities require review",
+        "Review source references and scope before acting. TODO/FIXME text is not proof of a defect or blocker.",
+        "Suggested next step [inferred]: inspect selected entry points, then review documented commands with the developer. No recommendations were executed."
+      ]
+    }
+  ],
+  "omissions": []
+}

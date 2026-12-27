@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "pr",
+  "project": "python-app",
+  "generatedAt": "2026-12-26T16:04:01.968Z",
+  "engineVersion": "1.0.0",
+  "sections": [
+    {
+      "title": "PR description draft — developer review required",
+      "items": [
+        "Suggested title: Update 0 changed paths",
+        "Motivation and compatibility: unknown unless reported below. No issue numbers inferred."
+      ]
+    },
+    {
+      "title": "Observed Git state and changes",
+      "items": [
+        "Git available: false; branch: detached or unknown; commit: unknown"
+      ]
+    },
+    {
+      "title": "Reported by developer",
+      "items": [
+        "Completed (reported, unverified): Prepared synthetic authentication module for context examples",
+        "Decision (reported): Keep example behavior explicitly non-production",
+        "Pending (reported): Review authentication behavior before any production use",
+        "Session notes (reported): Synthetic developer notes; no prior AI conversation was accessed.",
+        "Motivation (reported): Demonstrate evidence-based handoffs."
+      ]
+    },
+    {
+      "title": "Testing and verification",
+      "items": [
+        "Test results: unknown. Baton did not execute repository scripts or tests."
+      ]
+    },
+    {
+      "title": "Limitations and next verification",
+      "items": [
+        "Static analysis does not establish runtime behavior, deployment topology, successful tests, dependency freshness or vulnerability status",
+        "Python uses static import/definition scanning and structured TOML; multiline/dynamic imports and string/comment ambiguities require review",
+        "Review source references and scope before acting. TODO/FIXME text is not proof of a defect or blocker.",
+        "Suggested next step [inferred]: inspect selected entry points, then review documented commands with the developer. No recommendations were executed."
+      ]
+    }
+  ],
+  "omissions": []
+}

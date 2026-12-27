@@ -1,0 +1,20 @@
+{
+  "name": "Baton",
+  "version": "1.0.0",
+  "summary": "Local, evidence-based repository context and developer handoffs across coding assistants.",
+  "description": "A shared read-only engine with CLI, 16-tool stdio MCP server, portable Agent Skill and deterministic local handoff starter kit. Supports architecture, conventions, task context, onboarding, Git change and PR/release drafts, snapshots and incremental parsing reuse.",
+  "price": 0,
+  "license": "MIT",
+  "categories": ["Developer Tools", "Productivity", "Technical Documentation"],
+  "tags": ["context", "handoff", "repository", "mcp", "agent-skill", "onboarding"],
+  "owner": null,
+  "repositoryUrl": null,
+  "homepageUrl": null,
+  "supportContact": null,
+  "transport": "stdio",
+  "requirements": ["Node.js >=22", "Explicitly approved local project root", "Git optional for history"],
+  "permissions": {"filesystem": "Read approved root; CLI writes only explicitly selected artifact destinations", "networkDuringAnalysis": false, "exec": "Restricted read-only Git only; no assessed scripts", "externalModel": false},
+  "artifacts": {"skill": "baton-v1.0.0-skill.zip", "cli": "baton-v1.0.0-cli.tgz", "mcp": "baton-v1.0.0-mcp.tgz", "agent": "baton-v1.0.0-agent.zip"},
+  "limitations": ["Static analysis, not runtime verification", "Python partial; other ecosystem manifest depth varies", "Review redacted outputs before sharing", "Local starter kit, not hosted agent", "No marketplace/client-specific acceptance claims"],
+  "status": "local-draft-not-submitted"
+}

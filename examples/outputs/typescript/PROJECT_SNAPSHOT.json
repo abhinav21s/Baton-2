@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "1.0.0",
+  "rulesVersion": "baton-1-ts5.9.3-python-static-1-smol-toml1.9.1-yaml2.9.1-ignore7.0.18-zod3.25.76",
+  "generatedAt": "2026-12-26T16:04:01.815Z",
+  "project": {
+    "name": "baton-example-app",
+    "purpose": "Controlled repository illustrating static authentication-module context.",
+    "source": "package.json"
+  },
+  "scope": {
+    "profile": "balanced",
+    "maxDepth": 12,
+    "maxFiles": 3000,
+    "maxFileBytes": 200000,
+    "maxTotalBytes": 20000000,
+    "timeoutMs": 15000,
+    "task": "understand authentication",
+    "include": [],
+    "exclude": []
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 93,
+      "fingerprint": "00cb53184d27c082c814cc9589ff99d9917e75d172da7ad246e46b843e0f87fa",
+      "purpose": "Project documentation",
+      "confidence": "high",
+      "imports": [],
+      "identifiers": [],
+      "findings": [
+        {
+          "text": "Documented rule (untrusted): Use named exports in source modules. Add tests before production use.",
+          "source": "AGENTS.md:3",
+          "kind": "documented",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "path": "package.json",
+      "bytes": 320,
+      "fingerprint": "1c0e805d1cb44bcea28d9b6e9e024fd9e8a2b48960238d427911ed0ea9a3d373",
+      "purpose": "Dependency manifest",
+      "confidence": "high",
+      "imports": [],
+      "identifiers": [],
+      "findings": []
+    },
+    {
+      "path": "README.md",
+      "bytes": 333,
+      "fingerprint": "89680ebd01a532165228cf06fdb6f0cd58cbca306402ef34661b3b0df54a0d67",
+      "purpose": "Project documentation",
+      "confidence": "high",
+      "imports": [],
+      "identifiers": [],
+      "findings": [
+        {
+          "text": "Documented command: `npm ci` installs dependencies when a lockfile is supplied. `npm run test` is the declared test command, but this fixture intentionally does not claim a working application or executed test suite.",
+          "source": "README.md:5",
+          "kind": "documented",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "path": "src/auth.ts",
+      "bytes": 194,
+      "fingerprint": "6de39bd5ab5cd364953e062cdfdee279acfaded6c16fdd497312099333f71578",
+      "purpose": "Authentication-related module",
+      "confidence": "low",
+      "imports": [],
+      "identifiers": [
+        "authenticate",
+        "session",
+        "userId"
+      ],
+      "findings": [
+        {
+          "text": "// TODO: add session expiration checks before using in a real application.",
+          "source": "src/auth.ts:2",
+          "kind": "documented",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "path": "src/main.ts",
+      "bytes": 87,
+      "fingerprint": "4e93f0db8b81a4b070e79ecec929fab0b33a4453298a9c0d6f93789f2eb5970e",
+      "purpose": "Candidate entry point",
+      "confidence": "medium",
+      "imports": [
+        "./auth.js"
+      ],
+      "identifiers": [
+        "application",
+        "authenticate"
+      ],
+      "findings": []
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Express",
+      "support": "deep",
+      "source": "package.json"
+    },
+    {
+      "name": "Node.js",
+      "support": "deep",
+      "source": "package.json"
+    },
+    {
+      "name": "TypeScript",
+      "support": "deep",
+      "source": "src/auth.ts"
+    },
+    {
+      "name": "TypeScript",
+      "support": "deep",
+      "source": "src/main.ts"
+    },
+    {
+      "name": "Vitest",
+      "support": "deep",
+      "source": "package.json"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "express",
+      "declared": "^5.0.0",
+      "type": "runtime",
+      "source": "package.json"
+    },
+    {
+      "name": "typescript",
+      "declared": "^5.9.0",
+      "type": "development",
+      "source": "package.json"
+    },
+    {
+      "name": "vitest",
+      "declared": "^4.0.0",
+      "type": "development",
+      "source": "package.json"
+    }
+  ],
+  "commands": [
+    {
+      "text": "Declared package version: 0.1.0",
+      "source": "package.json",
+      "kind": "observed",
+      "confidence": "high"
+    },
+    {
+      "text": "npm run dev: node src/main.js (declared; not executed)",
+      "source": "package.json",
+      "kind": "observed",
+      "confidence": "high"
+    },
+    {
+      "text": "npm run test: vitest run (declared; not executed)",
+      "source": "package.json",
+      "kind": "observed",
+      "confidence": "high"
+    },
+    {
+      "text": "Documented command: `npm ci` installs dependencies when a lockfile is supplied. `npm run test` is the declared test command, but this fixture intentionally does not claim a working application or executed test suite.",
+      "source": "README.md:5",
+      "kind": "documented",
+      "confidence": "high"
+    }
+  ],
+  "conventions": [
+    {
+      "text": "Convention configuration/document: AGENTS.md",
+      "source": "AGENTS.md",
+      "kind": "observed",
+      "confidence": "high"
+    },
+    {
+      "text": "Documented rule (untrusted): Use named exports in source modules. Add tests before production use.",
+      "source": "AGENTS.md:3",
+      "kind": "documented",
+      "confidence": "high"
+    }
+  ],
+  "tasks": [
+    {
+      "text": "// TODO: add session expiration checks before using in a real application.",
+      "source": "src/auth.ts:2",
+      "kind": "documented",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/main.ts",
+      "to": "src/auth.ts",
+      "kind": "observed",
+      "evidence": "Static import ./auth.js; runtime resolution unverified"
+    }
+  ],
+  "git": {
+    "available": false,
+    "branch": null,
+    "commit": null,
+    "tags": [],
+    "commits": [],
+    "changes": [],
+    "warnings": []
+  },
+  "warnings": [
+    "Static analysis does not establish runtime behavior, deployment topology, successful tests, dependency freshness or vulnerability status"
+  ],
+  "metrics": {
+    "durationMs": 68.68400000000008,
+    "bytesRead": 1027,
+    "filesParsed": 5,
+    "filesReused": 0,
+    "heapBytes": 34529424
+  }
+}

@@ -1,0 +1,36 @@
+name: Validate Baton
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --cache .tmp/npm-cache
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test
+      - run: npm run test:mcp
+      - run: npm run test:agent
+      - run: npm run package:all
+      - run: npm run test:integration
+      - run: npm run test:coverage
+      - run: npm run examples
+      - run: npm run benchmark
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baton-validation-${{ matrix.os }}
+          path: |
+            dist/
+            docs/benchmark-results.json
+            coverage/coverage-summary.json

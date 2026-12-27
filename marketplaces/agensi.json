@@ -1,0 +1,15 @@
+{
+  "platform": "Agensi",
+  "status": "submission-draft",
+  "sharedMetadata": "listing.json",
+  "name": "Baton",
+  "price": "free",
+  "artifact": "baton-v1.0.0-skill.zip",
+  "compatibility": "Portable instructions and references; local CLI/MCP requires authorized host access. Manual review fallback is included.",
+  "permissions": "Read the selected repository through an authorized host; only explicit CLI output writes. No remote project uploads.",
+  "useCases": ["Resume a coding session", "Transfer context between coding assistants", "Prepare onboarding and handoffs"],
+  "faq": [{"question": "Does the remote skill have access to my local repository?", "answer": "No. Use a locally configured integration or provide relevant files through an authorized host mechanism."}],
+  "requirementsSource": "https://www.agensi.io/learn/how-to-sell-skills-on-agensi",
+  "checkedAt": "2026-12-26",
+  "nativeImportSchema": false
+}

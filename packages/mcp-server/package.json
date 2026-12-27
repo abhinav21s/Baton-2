@@ -1,0 +1,26 @@
+{
+  "name": "@baton-context/mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bounded local Baton MCP stdio server",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "baton-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "ignore": "^7.0.5",
+    "smol-toml": "^1.4.2",
+    "typescript": "~5.9.3",
+    "yaml": "^2.8.2",
+    "zod": "^3.25.76"
+  }
+}

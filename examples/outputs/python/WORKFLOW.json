@@ -1,0 +1,55 @@
+{
+  "stages": [
+    {
+      "stage": "validate-scope",
+      "status": "complete",
+      "detail": "Explicit local root validated; symlinks excluded"
+    },
+    {
+      "stage": "discover",
+      "status": "complete",
+      "detail": "4 files; 2 technologies"
+    },
+    {
+      "stage": "architecture-and-dependencies",
+      "status": "complete",
+      "detail": "1 static relationships; 1 declarations"
+    },
+    {
+      "stage": "conventions",
+      "status": "complete",
+      "detail": "0 evidence records"
+    },
+    {
+      "stage": "git-and-changes",
+      "status": "complete",
+      "detail": "Git unavailable; reported as unknown"
+    },
+    {
+      "stage": "session-notes",
+      "status": "complete",
+      "detail": "Explicit developer notes validated and labeled; no private conversation access"
+    },
+    {
+      "stage": "generate",
+      "status": "complete",
+      "detail": "2095 Markdown characters"
+    },
+    {
+      "stage": "check-completeness",
+      "status": "complete",
+      "detail": "All architecture endpoints refer to assessed files; omissions declared"
+    },
+    {
+      "stage": "limitations",
+      "status": "complete",
+      "detail": "2 limitations reported; testing status unknown"
+    },
+    {
+      "stage": "developer-review",
+      "status": "complete",
+      "detail": "Portable artifacts returned; no repository modifications or recommendations executed"
+    }
+  ],
+  "reviewRequired": true
+}
