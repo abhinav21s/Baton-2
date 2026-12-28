@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from "vitest";
-import { writeFile, readFile, access, chmod } from "node:fs/promises";
+import { writeFile, readFile, access, chmod, symlink } from "node:fs/promises";
 import path from "node:path";
 import {
   gitState,
@@ -24,6 +24,18 @@ it("handles non-Git and unborn repositories", async () => {
   expect(state.available).toBe(true);
   expect(state.commit).toBeNull();
   expect(state.warnings).toContain("Repository has no commits");
+});
+it("canonicalizes an explicitly selected repository root before inspecting metadata", async () => {
+  const root = await make();
+  await initGit(root);
+  const holder = await fixture({});
+  roots.push(holder);
+  const alias = path.join(holder, "selected-project");
+  await symlink(root, alias, process.platform === "win32" ? "junction" : "dir");
+  const state = await gitState(alias);
+  expect(state.available).toBe(true);
+  expect(state.branch).toBe("main");
+  expect(state.commit).toBe((await gitState(root)).commit);
 });
 it("reports staged, unstaged, untracked, history, tags and detached HEAD without author contact", async () => {
   const root = await make();

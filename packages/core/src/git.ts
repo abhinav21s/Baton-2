@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { lstat, readdir } from "node:fs/promises";
 import path from "node:path";
-import { redact, sensitive, readBounded } from "./privacy.js";
+import { approvedRoot, redact, sensitive, readBounded } from "./privacy.js";
 import type { GitState } from "./types.js";
 const exec = promisify(execFile);
 async function safeMetadata(root: string) {
@@ -63,6 +63,7 @@ export async function gitState(
   };
   // Refuse worktree gitfiles and symlinked metadata. Never discover a parent repository.
   try {
+    root = await approvedRoot(root);
     if (
       !(await lstat(path.join(root, ".git"))).isDirectory() ||
       (await lstat(path.join(root, ".git"))).isSymbolicLink()

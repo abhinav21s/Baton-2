@@ -2,8 +2,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { parseArgs } from "node:util";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { outputSchemas } from "./output.js";
 import {
@@ -13,6 +11,7 @@ import {
   compareSnapshots,
   generateReport,
   gitState,
+  isDirectEntry,
   notesSchema,
   optionsSchema,
   redact,
@@ -243,10 +242,7 @@ export async function startServer(args = process.argv.slice(2)) {
   );
   await server.connect(new StdioServerTransport());
 }
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-)
+if (isDirectEntry(import.meta.url))
   startServer().catch((error) => {
     process.stderr.write(
       `Baton MCP: ${redact((error as Error).message).slice(0, 1000)}\n`,

@@ -9,8 +9,8 @@ jobs:
     env:
       npm_config_cache: ${{ github.workspace }}/.tmp/npm-cache
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -24,7 +24,7 @@ jobs:
       - run: npm run package:agent
       - run: npm run package:all
       - run: npm run test:coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: baton-release-candidate
           path: dist/

@@ -67,10 +67,15 @@ export async function initGit(root: string) {
   await git(root, ["commit", "-m", "Initial synthetic fixture"]);
   await git(root, ["tag", "v0.1.0"]);
 }
-export async function cli(args: string[], cwd = process.cwd()) {
-  return exec(
-    process.execPath,
-    [path.resolve("packages/cli/dist/index.js"), ...args],
-    { cwd, timeout: 15000, maxBuffer: 2000000, windowsHide: true },
-  );
+export async function cli(
+  args: string[],
+  cwd = process.cwd(),
+  entry = path.resolve("packages/cli/dist/index.js"),
+) {
+  return exec(process.execPath, [entry, ...args], {
+    cwd,
+    timeout: 15000,
+    maxBuffer: 2000000,
+    windowsHide: true,
+  });
 }

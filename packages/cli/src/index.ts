@@ -2,13 +2,13 @@
 import { parseArgs } from "node:util";
 import { mkdir, lstat, open, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   analyze,
   architecture,
   compareSnapshots,
   generateReport,
   gitState,
+  isDirectEntry,
   notesSchema,
   optionsSchema,
   redact,
@@ -49,6 +49,28 @@ async function loadJson(input: string) {
   if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 20000000)
     throw new Error("JSON input must be a regular file of at most 20 MB");
   return JSON.parse(await readFile(p, "utf8"));
+}
+async function outputDirectory(input: string): Promise<string> {
+  const absolute = path.resolve(input);
+  const filesystemRoot = path.parse(absolute).root;
+  let cursor = filesystemRoot;
+  for (const part of path
+    .relative(filesystemRoot, absolute)
+    .split(path.sep)
+    .filter(Boolean)) {
+    cursor = path.join(cursor, part);
+    try {
+      const stat = await lstat(cursor);
+      if (stat.isSymbolicLink())
+        throw new Error("Output directory must not contain symlinks");
+      if (!stat.isDirectory())
+        throw new Error("Output path contains a non-directory component");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      await mkdir(cursor);
+    }
+  }
+  return realpath(absolute);
 }
 export async function main(args = process.argv.slice(2)) {
   const { values, positionals } = parseArgs({
@@ -250,10 +272,7 @@ export async function main(args = process.argv.slice(2)) {
     }
   }
   if (values.out) {
-    const out = path.resolve(values.out);
-    await mkdir(out, { recursive: true });
-    if ((await lstat(out)).isSymbolicLink() || (await realpath(out)) !== out)
-      throw new Error("Output directory must not contain symlinks");
+    const out = await outputDirectory(values.out);
     for (const name of artifacts.keys()) {
       try {
         const stat = await lstat(path.join(out, name));
@@ -284,10 +303,7 @@ export async function main(args = process.argv.slice(2)) {
       );
   }
 }
-if (
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-)
+if (isDirectEntry(import.meta.url))
   main().catch((error) => {
     process.stderr.write(
       `Baton: ${redact(error instanceof Error ? error.message : "Unknown error").slice(0, 2000)}\n`,

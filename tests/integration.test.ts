@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from "vitest";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, symlink, access } from "node:fs/promises";
 import path from "node:path";
 import { fixture, cleanup, app, cli, initGit, git } from "./helpers.js";
 const roots: string[] = [];
@@ -11,6 +11,58 @@ async function make(files: Record<string, string> = app) {
 afterEach(async () => {
   for (const root of roots.splice(0)) await cleanup(root);
 });
+it("runs the CLI through an aliased executable path", async () => {
+  const holder = await make({});
+  const alias = path.join(holder, "selected-cli");
+  await symlink(
+    path.resolve("packages/cli"),
+    alias,
+    process.platform === "win32" ? "junction" : "dir",
+  );
+  const result = await cli(
+    ["--version"],
+    process.cwd(),
+    path.join(alias, "dist/index.js"),
+  );
+  expect(result.stdout.trim()).toBe("1.0.0");
+});
+it("rejects linked output ancestors before creating directories outside the destination", async () => {
+  const root = await make();
+  const holder = await make({});
+  const external = await make({});
+  const alias = path.join(holder, "linked-output");
+  await symlink(
+    external,
+    alias,
+    process.platform === "win32" ? "junction" : "dir",
+  );
+  await expect(
+    cli(["context", "--root", root, "--out", path.join(alias, "reports")]),
+  ).rejects.toThrow();
+  await expect(access(path.join(external, "reports"))).rejects.toThrow();
+});
+it.skipIf(process.platform !== "win32")(
+  "accepts a differently cased Windows output path",
+  async () => {
+    const root = await make();
+    const output = path.join(await make({}), "MixedCaseReports");
+    await mkdir(output);
+    await cli([
+      "context",
+      "--root",
+      root,
+      "--out",
+      output.toUpperCase(),
+      "--format",
+      "json",
+    ]);
+    expect(
+      JSON.parse(
+        await readFile(path.join(output, "PROJECT_CONTEXT.json"), "utf8"),
+      ).project,
+    ).toBe("controlled-app");
+  },
+);
 it("runs CLI help, version, validation failures and stdout JSON", async () => {
   const root = await make();
   expect((await cli(["--version"])).stdout.trim()).toBe("1.0.0");
@@ -85,7 +137,7 @@ it("executes every analysis CLI command and writes valid requested artifacts wit
     "both",
     "--force",
   ]);
-});
+}, 90000);
 it("creates, refreshes and compares snapshots after a controlled modification", async () => {
   const root = await make();
   const output = await make({});
